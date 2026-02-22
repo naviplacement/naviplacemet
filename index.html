@@ -1,0 +1,986 @@
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Navi Placement - Your Trusted Career Partner</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+:root {
+--primary: #4F46E5;
+--secondary: #10B981;
+--dark: #1F2937;
+--light: #F3F4F6;
+}
+
+body {
+font-family: 'Poppins', sans-serif;
+background-color: #f9fafb;
+color: var(--dark);
+overflow-x: hidden;
+}
+
+/* Smooth Scrolling */
+html {
+scroll-behavior: smooth;
+}
+
+/* Gradient Text */
+.text-gradient {
+background: linear-gradient(135deg, #4F46E5 0%, #10B981 100%);
+-webkit-background-clip: text;
+-webkit-text-fill-color: transparent;
+background-clip: text;
+}
+
+/* Hero Section Animation */
+@keyframes float {
+0%, 100% { transform: translateY(0); }
+50% { transform: translateY(-20px); }
+}
+
+.hero-shape {
+animation: float 6s ease-in-out infinite;
+}
+
+/* Card Hover Effects */
+.card-hover {
+transition: all 0.3s ease;
+border: 1px solid transparent;
+}
+
+.card-hover:hover {
+transform: translateY(-10px);
+box-shadow: 0 20px 40px rgba(79, 70, 229, 0.15);
+border-color: #4F46E5;
+background: white;
+}
+
+/* Button Pulse */
+@keyframes pulse-glow {
+0%, 100% { box-shadow: 0 0 0 0 rgba(79, 70, 229, 0.7); }
+50% { box-shadow: 0 0 0 10px rgba(79, 70, 229, 0); }
+}
+
+.btn-pulse {
+animation: pulse-glow 2s infinite;
+}
+
+/* Form Input Focus */
+.input-focus:focus {
+border-color: #4F46E5;
+box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+outline: none;
+}
+
+/* Loading Spinner */
+.loader {
+border: 3px solid #f3f3f3;
+border-radius: 50%;
+border-top: 3px solid #4F46E5;
+width: 20px;
+height: 20px;
+animation: spin 1s linear infinite;
+display: none;
+}
+
+@keyframes spin {
+0% { transform: rotate(0deg); }
+100% { transform: rotate(360deg); }
+}
+
+/* Success Message */
+.success-msg {
+display: none;
+animation: slideIn 0.5s ease-out;
+}
+
+@keyframes slideIn {
+from { opacity: 0; transform: translateY(-10px); }
+to { opacity: 1; transform: translateY(0); }
+}
+
+/* Gradient Background for Hero */
+.hero-bg {
+background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+position: relative;
+overflow: hidden;
+}
+
+.hero-bg::before {
+content: '';
+position: absolute;
+top: 0;
+left: 0;
+right: 0;
+bottom: 0;
+background:
+radial-gradient(circle at 10% 20%, rgba(79, 70, 229, 0.05) 0%, transparent 20%),
+radial-gradient(circle at 90% 80%, rgba(16, 185, 129, 0.05) 0%, transparent 20%);
+pointer-events: none;
+}
+
+/* Navbar Scrolled State */
+.navbar-scrolled {
+background: rgba(255, 255, 255, 0.95);
+backdrop-filter: blur(10px);
+box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+padding: 10px 0 !important;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+width: 8px;
+}
+
+::-webkit-scrollbar-track {
+background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+background: #4F46E5;
+border-radius: 4px;
+}
+
+/* FAQ Accordion Animation */
+.accordion-content {
+max-height: 0;
+overflow: hidden;
+transition: max-height 0.3s ease-out;
+}
+
+.accordion-content.open {
+max-height: 200px;
+}
+
+.rotate-icon {
+transition: transform 0.3s ease;
+}
+
+.rotate-icon.active {
+transform: rotate(180deg);
+}
+
+/* Testimonial Slide */
+.testimonial-slide {
+display: none;
+animation: fadeIn 0.5s ease-in-out;
+}
+
+.testimonial-slide.active {
+display: block;
+}
+
+@keyframes fadeIn {
+from { opacity: 0; }
+to { opacity: 1; }
+}
+
+/* Contact Info Hover */
+.contact-info-item {
+transition: all 0.3s ease;
+}
+
+.contact-info-item:hover {
+transform: scale(1.05);
+color: #4F46E5;
+}
+</style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav id="navbar" class="fixed w-full top-0 z-50 transition-all duration-300 py-4 px-6 lg:px-12">
+<div class="max-w-7xl mx-auto flex justify-between items-center">
+<a href="#" class="text-2xl font-bold flex items-center gap-2">
+<i class="fas fa-rocket text-indigo-600"></i>
+<span class="text-gray-800">Navi<span class="text-indigo-600">Placement</span></span>
+</a>
+
+<!-- Desktop Menu -->
+<div class="hidden md:flex items-center gap-8">
+<a href="#services" class="text-gray-600 hover:text-indigo-600 font-medium transition">Services</a>
+<a href="#about" class="text-gray-600 hover:text-indigo-600 font-medium transition">About</a>
+<a href="#testimonials" class="text-gray-600 hover:text-indigo-600 font-medium transition">Success Stories</a>
+<a href="#contact" class="bg-indigo-600 text-white px-6 py-2 rounded-full font-medium hover:bg-indigo-700 transition shadow-lg hover:shadow-xl btn-pulse">Contact Us</a>
+</div>
+
+<!-- Mobile Menu Button -->
+<button id="mobile-menu-btn" class="md:hidden text-gray-800 focus:outline-none">
+<i class="fas fa-bars text-2xl"></i>
+</button>
+</div>
+
+<!-- Mobile Menu -->
+<div id="mobile-menu" class="hidden md:hidden bg-white absolute top-full left-0 w-full shadow-lg border-t">
+<div class="flex flex-col p-6 gap-4">
+<a href="#services" class="text-gray-600 hover:text-indigo-600 font-medium">Services</a>
+<a href="#about" class="text-gray-600 hover:text-indigo-600 font-medium">About</a>
+<a href="#testimonials" class="text-gray-600 hover:text-indigo-600 font-medium">Success Stories</a>
+<a href="#contact" class="bg-indigo-600 text-white px-4 py-2 rounded-lg font-medium text-center">Contact Us</a>
+</div>
+</div>
+</nav>
+
+<!-- Hero Section -->
+<section class="hero-bg pt-32 pb-20 px-6 lg:px-12 min-h-screen flex items-center">
+<div class="max-w-7xl mx-auto flex flex-col lg:flex-row items-center gap-12">
+<!-- Text Content -->
+<div class="lg:w-1/2 space-y-6">
+<div class="inline-block bg-indigo-50 text-indigo-600 px-4 py-1 rounded-full text-sm font-semibold mb-2">
+🚀 Your Career Partner
+</div>
+<h1 class="text-4xl lg:text-6xl font-bold leading-tight text-gray-900">
+Welcome to <span class="text-gradient">Navi Placement</span>
+</h1>
+<p class="text-lg text-gray-600 leading-relaxed">
+We help turn your dreams into reality. Our placement agency aims to provide you with the right career direction and the best opportunities. With a team of experienced career counselors, we guide you by understanding your skills, interests, and goals.
+</p>
+<div class="flex flex-wrap gap-4 pt-4">
+<a href="#contact" class="bg-indigo-600 text-white px-8 py-3 rounded-full font-semibold hover:bg-indigo-700 transition shadow-lg transform hover:scale-105 flex items-center gap-2">
+<span>Get Started</span> <i class="fas fa-arrow-right"></i>
+</a>
+<a href="#services" class="bg-white text-gray-800 border-2 border-gray-200 px-8 py-3 rounded-full font-semibold hover:border-indigo-600 hover:text-indigo-600 transition flex items-center gap-2">
+<span>Our Services</span> <i class="fas fa-list"></i>
+</a>
+</div>
+</div>
+
+<!-- Visual Content -->
+<div class="lg:w-1/2 relative">
+<div class="relative z-10">
+<div class="bg-white rounded-2xl shadow-2xl p-8 max-w-md mx-auto lg:mx-0 card-hover hero-shape">
+<div class="flex items-center gap-4 mb-6">
+<div class="w-16 h-16 bg-indigo-100 rounded-full flex items-center justify-center text-indigo-600 text-2xl">
+<i class="fas fa-user-tie"></i>
+</div>
+<div>
+<h3 class="font-bold text-xl text-gray-800">Expert Guidance</h3>
+<p class="text-sm text-gray-500">Professional Career Counseling</p>
+</div>
+</div>
+<div class="space-y-4">
+<div class="flex items-center gap-3 text-gray-600">
+<i class="fas fa-check-circle text-green-500"></i>
+<span>Resume Building & Enhancement</span>
+</div>
+<div class="flex items-center gap-3 text-gray-600">
+<i class="fas fa-check-circle text-green-500"></i>
+<span>Job Search Assistance</span>
+</div>
+<div class="flex items-center gap-3 text-gray-600">
+<i class="fas fa-check-circle text-green-500"></i>
+<span>Skill Assessment & Matching</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Decorative Background Elements -->
+<div class="absolute top-0 right-0 w-24 h-24 bg-indigo-200 rounded-full blur-2xl opacity-50 hero-shape" style="animation-delay: 0.5s"></div>
+<div class="absolute bottom-0 left-0 w-32 h-32 bg-green-200 rounded-full blur-2xl opacity-50 hero-shape" style="animation-delay: 1s"></div>
+</div>
+</div>
+</section>
+
+<!-- Stats Section -->
+<section class="bg-white py-12 px-6 lg:px-12">
+<div class="max-w-7xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+<div class="p-4">
+<div class="text-3xl lg:text-4xl font-bold text-indigo-600 mb-2 counter" data-target="1000">0</div>
+<div class="text-gray-600 font-medium">Candidates Placed</div>
+</div>
+<div class="p-4">
+<div class="text-3xl lg:text-4xl font-bold text-green-600 mb-2 counter" data-target="500">0</div>
+<div class="text-gray-600 font-medium">Partner Companies</div>
+</div>
+<div class="p-4">
+<div class="text-3xl lg:text-4xl font-bold text-indigo-600 mb-2 counter" data-target="95">0</div>
+<div class="text-gray-600 font-medium">% Success Rate</div>
+</div>
+<div class="p-4">
+<div class="text-3xl lg:text-4xl font-bold text-green-600 mb-2 counter" data-target="12">0</div>
+<div class="text-gray-600 font-medium">Years Experience</div>
+</div>
+</div>
+</section>
+
+<!-- Services Section -->
+<section id="services" class="py-20 px-6 lg:px-12 bg-gray-50">
+<div class="max-w-7xl mx-auto">
+<div class="text-center mb-16">
+<h2 class="text-3xl lg:text-4xl font-bold text-gray-900 mb-4">Our Services</h2>
+<p class="text-gray-600 max-w-2xl mx-auto">Comprehensive career solutions tailored to your needs</p>
+</div>
+
+<div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+<!-- Service 1 -->
+<div class="bg-white p-8 rounded-2xl card-hover">
+<div class="w-14 h-14 bg-indigo-100 rounded-xl flex items-center justify-center text-indigo-600 text-2xl mb-6">
+<i class="fas fa-file-alt"></i>
+</div>
+<h3 class="text-xl font-bold text-gray-800 mb-3">Resume Building</h3>
+<p class="text-gray-600 mb-4">We don't just update your resume, we craft it to highlight your strengths and attract the right employers.</p>
+<ul class="space-y-2 text-sm text-gray-600">
+<li><i class="fas fa-check text-indigo-600 mr-2"></i>Professional Formatting</li>
+<li><i class="fas fa-check text-indigo-600 mr-2"></i>ATS Optimized</li>
+<li><i class="fas fa-check text-indigo-600 mr-2"></i>Cover Letters</li>
+</ul>
+</div>
+
+<!-- Service 2 -->
+<div class="bg-white p-8 rounded-2xl card-hover">
+<div class="w-14 h-14 bg-green-100 rounded-xl flex items-center justify-center text-green-600 text-2xl mb-6">
+<i class="fas fa-briefcase"></i>
+</div>
+<h3 class="text-xl font-bold text-gray-800 mb-3">Job Search Help</h3>
+<p class="text-gray-600 mb-4">Whether you're a fresh graduate or experienced professional, we help you find your dream job.</p>
+<ul class="space-y-2 text-sm text-gray-600">
+<li><i class="fas fa-check text-green-600 mr-2"></i>Job Matching</li>
+<li><i class="fas fa-check text-green-600 mr-2"></i>Application Support</li>
+<li><i class="fas fa-check text-green-600 mr-2"></i>Interview Prep</li>
+</ul>
+</div>
+
+<!-- Service 3 -->
+<div class="bg-white p-8 rounded-2xl card-hover">
+<div class="w-14 h-14 bg-indigo-100 rounded-xl flex items-center justify-center text-indigo-600 text-2xl mb-6">
+<i class="fas fa-chalkboard-teacher"></i>
+</div>
+<h3 class="text-xl font-bold text-gray-800 mb-3">Career Counseling</h3>
+<p class="text-gray-600 mb-4">Our experienced counselors understand your skills, interests, and goals to guide you in the right direction.</p>
+<ul class="space-y-2 text-sm text-gray-600">
+<li><i class="fas fa-check text-indigo-600 mr-2"></i>Skill Assessment</li>
+<li><i class="fas fa-check text-indigo-600 mr-2"></i>Goal Setting</li>
+<li><i class="fas fa-check text-indigo-600 mr-2"></i>Career Path Planning</li>
+</ul>
+</div>
+
+<!-- Service 4 -->
+<div class="bg-white p-8 rounded-2xl card-hover">
+<div class="w-14 h-14 bg-green-100 rounded-xl flex items-center justify-center text-green-600 text-2xl mb-6">
+<i class="fas fa-handshake"></i>
+</div>
+<h3 class="text-xl font-bold text-gray-800 mb-3">Interview Coaching</h3>
+<p class="text-gray-600 mb-4">Get prepared for any interview with mock sessions and expert feedback to boost your confidence.</p>
+<ul class="space-y-2 text-sm text-gray-600">
+<li><i class="fas fa-check text-green-600 mr-2"></i>Mock Interviews</li>
+<li><i class="fas fa-check text-green-600 mr-2"></i>Body Language Tips</li>
+<li><i class="fas fa-check text-green-600 mr-2"></i>Salary Negotiation</li>
+</ul>
+</div>
+
+<!-- Service 5 -->
+<div class="bg-white p-8 rounded-2xl card-hover">
+<div class="w-14 h-14 bg-indigo-100 rounded-xl flex items-center justify-center text-indigo-600 text-2xl mb-6">
+<i class="fas fa-graduation-cap"></i>
+</div>
+<h3 class="text-xl font-bold text-gray-800 mb-3">Fresher Support</h3>
+<p class="text-gray-600 mb-4">Special guidance for fresh graduates to kickstart their career with the right opportunity.</p>
+<ul class="space-y-2 text-sm text-gray-600">
+<li><i class="fas fa-check text-indigo-600 mr-2"></i>Entry Level Jobs</li>
+<li><i class="fas fa-check text-indigo-600 mr-2"></i>Training Programs</li>
+<li><i class="fas fa-check text-indigo-600 mr-2"></i>Internship Assistance</li>
+</ul>
+</div>
+
+<!-- Service 6 -->
+<div class="bg-white p-8 rounded-2xl card-hover">
+<div class="w-14 h-14 bg-green-100 rounded-xl flex items-center justify-center text-green-600 text-2xl mb-6">
+<i class="fas fa-chart-line"></i>
+</div>
+<h3 class="text-xl font-bold text-gray-800 mb-3">Professional Growth</h3>
+<p class="text-gray-600 mb-4">For experienced professionals looking for better opportunities and career advancement.</p>
+<ul class="space-y-2 text-sm text-gray-600">
+<li><i class="fas fa-check text-green-600 mr-2"></i>Senior Roles</li>
+<li><i class="fas fa-check text-green-600 mr-2"></i>Switch Assistance</li>
+<li><i class="fas fa-check text-green-600 mr-2"></i>Leadership Coaching</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+
+<!-- About Section -->
+<section id="about" class="py-20 px-6 lg:px-12 bg-white">
+<div class="max-w-7xl mx-auto">
+<div class="flex flex-col lg:flex-row items-center gap-12">
+<div class="lg:w-1/2">
+<div class="relative">
+<div class="bg-gradient-to-br from-indigo-500 to-green-500 rounded-2xl p-1">
+<div class="bg-white rounded-xl p-8">
+<div class="grid grid-cols-2 gap-4">
+<div class="bg-gray-50 p-4 rounded-lg text-center">
+<i class="fas fa-users text-3xl text-indigo-600 mb-2"></i>
+<div class="font-bold text-gray-800">Personalized</div>
+<div class="text-xs text-gray-500">Approach</div>
+</div>
+<div class="bg-gray-50 p-4 rounded-lg text-center">
+<i class="fas fa-shield-alt text-3xl text-green-600 mb-2"></i>
+<div class="font-bold text-gray-800">Trusted</div>
+<div class="text-xs text-gray-500">Partner</div>
+</div>
+<div class="bg-gray-50 p-4 rounded-lg text-center">
+<i class="fas fa-bolt text-3xl text-indigo-600 mb-2"></i>
+<div class="font-bold text-gray-800">Fast</div>
+<div class="text-xs text-gray-500">Process</div>
+</div>
+<div class="bg-gray-50 p-4 rounded-lg text-center">
+<i class="fas fa-check-circle text-3xl text-green-600 mb-2"></i>
+<div class="font-bold text-gray-800">Guaranteed</div>
+<div class="text-xs text-gray-500">Quality</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="lg:w-1/2 space-y-6">
+<h2 class="text-3xl lg:text-4xl font-bold text-gray-900">Who We Are</h2>
+<p class="text-gray-600 leading-relaxed">
+At <strong>Navi Placement</strong>, we believe that every individual has the potential to achieve great things, they just need the right direction. We are not just a placement agency; we are your career partners who walk with you every step of the way.
+</p>
+<p class="text-gray-600 leading-relaxed">
+Our team of experienced career counselors takes the time to understand your unique skills, interests, and aspirations. We don't believe in one-size-fits-all solutions. Instead, we provide customized guidance that aligns with your career goals.
+</p>
+<div class="bg-indigo-50 border-l-4 border-indigo-600 p-4 rounded-r-lg">
+<p class="text-indigo-800 font-medium italic">
+"Whether you are a fresh graduate just starting out or an experienced professional looking for a change, we are here to support you at every stage of your career journey."
+</p>
+</div>
+<a href="#contact" class="inline-flex items-center gap-2 text-indigo-600 font-semibold hover:text-indigo-800 transition">
+Learn more about our approach <i class="fas fa-arrow-right"></i>
+</a>
+</div>
+</div>
+</div>
+</section>
+
+<!-- Testimonials Section -->
+<section id="testimonials" class="py-20 px-6 lg:px-12 bg-gray-900 text-white">
+<div class="max-w-7xl mx-auto text-center">
+<h2 class="text-3xl lg:text-4xl font-bold mb-4">Success Stories</h2>
+<p class="text-gray-400 mb-12">What our clients say about us</p>
+
+<div class="relative max-w-3xl mx-auto">
+<div id="testimonial-container" class="min-h-[200px]">
+<!-- Testimonial 1 -->
+<div class="testimonial-slide active">
+<div class="bg-gray-800 rounded-2xl p-8 md:p-12 shadow-xl">
+<i class="fas fa-quote-left text-4xl text-indigo-500 mb-6 opacity-50"></i>
+<p class="text-xl md:text-2xl italic leading-relaxed mb-6">
+"As a fresh graduate, I was confused about my career path. Navi Placement helped me identify my strengths and landed me my dream job within 2 months. Their team is incredibly supportive!"
+</p>
+<div class="flex items-center justify-center gap-3">
+<div class="w-12 h-12 bg-indigo-600 rounded-full flex items-center justify-center font-bold">A</div>
+<div class="text-left">
+<div class="font-bold">Amit Sharma</div>
+<div class="text-sm text-gray-400">Software Developer</div>
+</div>
+</div>
+</div>
+</div>
+
+<!-- Testimonial 2 -->
+<div class="testimonial-slide">
+<div class="bg-gray-800 rounded-2xl p-8 md:p-12 shadow-xl">
+<i class="fas fa-quote-left text-4xl text-green-500 mb-6 opacity-50"></i>
+<p class="text-xl md:text-2xl italic leading-relaxed mb-6">
+"I needed to switch my career for better growth. Their resume service and interview coaching were game-changers. Highly recommended for experienced professionals!"
+</p>
+<div class="flex items-center justify-center gap-3">
+<div class="w-12 h-12 bg-green-600 rounded-full flex items-center justify-center font-bold">P</div>
+<div class="text-left">
+<div class="font-bold">Priya Verma</div>
+<div class="text-sm text-gray-400">Marketing Manager</div>
+</div>
+</div>
+</div>
+</div>
+
+<!-- Testimonial 3 -->
+<div class="testimonial-slide">
+<div class="bg-gray-800 rounded-2xl p-8 md:p-12 shadow-xl">
+<i class="fas fa-quote-left text-4xl text-indigo-500 mb-6 opacity-50"></i>
+<p class="text-xl md:text-2xl italic leading-relaxed mb-6">
+"The personalized guidance I received was outstanding. They truly care about your career goals and work tirelessly to help you succeed. Thank you, Navi Placement!"
+</p>
+<div class="flex items-center justify-center gap-3">
+<div class="w-12 h-12 bg-indigo-600 rounded-full flex items-center justify-center font-bold">R</div>
+<div class="text-left">
+<div class="font-bold">Rajesh Kumar</div>
+<div class="text-sm text-gray-400">Operations Head</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<!-- Navigation Dots -->
+<div class="flex justify-center gap-3 mt-8">
+<button onclick="showTestimonial(0)" class="w-3 h-3 rounded-full bg-gray-600 hover:bg-indigo-500 transition testimonial-dot" data-index="0"></button>
+<button onclick="showTestimonial(1)" class="w-3 h-3 rounded-full bg-gray-600 hover:bg-indigo-500 transition testimonial-dot" data-index="1"></button>
+<button onclick="showTestimonial(2)" class="w-3 h-3 rounded-full bg-gray-600 hover:bg-indigo-500 transition testimonial-dot" data-index="2"></button>
+</div>
+
+<!-- Auto-play controls -->
+<div class="flex justify-center gap-4 mt-4">
+<button onclick="pauseTestimonial()" class="text-gray-400 hover:text-white transition" title="Pause">
+<i class="fas fa-pause"></i>
+</button>
+<button onclick="resumeTestimonial()" class="text-gray-400 hover:text-white transition" title="Resume">
+<i class="fas fa-play"></i>
+</button>
+</div>
+</div>
+</div>
+</section>
+
+<!-- FAQ Section -->
+<section class="py-20 px-6 lg:px-12 bg-white">
+<div class="max-w-4xl mx-auto">
+<h2 class="text-3xl lg:text-4xl font-bold text-center mb-12 text-gray-900">Frequently Asked Questions</h2>
+
+<div class="space-y-4">
+<div class="border border-gray-200 rounded-lg overflow-hidden">
+<button onclick="toggleAccordion(this)" class="w-full p-5 text-left flex justify-between items-center bg-gray-50 hover:bg-gray-100 transition">
+<span class="font-semibold text-gray-800">Who can use Navi Placement services?</span>
+<i class="fas fa-chevron-down text-gray-600 rotate-icon"></i>
+</button>
+<div class="accordion-content bg-white">
+<div class="p-5 text-gray-600">
+Anyone looking for career guidance! Whether you're a fresh graduate, an experienced professional wanting to switch jobs, or someone looking for career advancement, we're here to help.
+</div>
+</div>
+</div>
+
+<div class="border border-gray-200 rounded-lg overflow-hidden">
+<button onclick="toggleAccordion(this)" class="w-full p-5 text-left flex justify-between items-center bg-gray-50 hover:bg-gray-100 transition">
+<span class="font-semibold text-gray-800">How much does your service cost?</span>
+<i class="fas fa-chevron-down text-gray-600 rotate-icon"></i>
+</button>
+<div class="accordion-content bg-white">
+<div class="p-5 text-gray-600">
+We offer various packages depending on your needs. Basic resume building starts at affordable rates, while comprehensive career counseling packages are also available. Contact us for detailed pricing.
+</div>
+</div>
+</div>
+
+<div class="border border-gray-200 rounded-lg overflow-hidden">
+<button onclick="toggleAccordion(this)" class="w-full p-5 text-left flex justify-between items-center bg-gray-50 hover:bg-gray-100 transition">
+<span class="font-semibold text-gray-800">How long does it take to find a job?</span>
+<i class="fas fa-chevron-down text-gray-600 rotate-icon"></i>
+</button>
+<div class="accordion-content bg-white">
+<div class="p-5 text-gray-600">
+While we can't guarantee exact timelines as it depends on various factors, most of our clients receive interview calls within 2-4 weeks. We work diligently to speed up the process.
+</div>
+</div>
+</div>
+
+<div class="border border-gray-200 rounded-lg overflow-hidden">
+<button onclick="toggleAccordion(this)" class="w-full p-5 text-left flex justify-between items-center bg-gray-50 hover:bg-gray-100 transition">
+<span class="font-semibold text-gray-800">Do you provide job guarantees?</span>
+<i class="fas fa-chevron-down text-gray-600 rotate-icon"></i>
+</button>
+<div class="accordion-content bg-white">
+<div class="p-5 text-gray-600">
+While we can't guarantee a specific job outcome (as it depends on your performance and market conditions), we guarantee our commitment and support throughout your journey. We have a 95% success rate!
+</div>
+</div>
+</div>
+
+<div class="border border-gray-200 rounded-lg overflow-hidden">
+<button onclick="toggleAccordion(this)" class="w-full p-5 text-left flex justify-between items-center bg-gray-50 hover:bg-gray-100 transition">
+<span class="font-semibold text-gray-800">What locations do you serve?</span>
+<i class="fas fa-chevron-down text-gray-600 rotate-icon"></i>
+</button>
+<div class="accordion-content bg-white">
+<div class="p-5 text-gray-600">
+We are based in Nawanshahr but provide services to clients across Punjab and beyond. Most of our services can be delivered remotely via video calls and online platforms.
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- Contact Section -->
+<section id="contact" class="py-20 px-6 lg:px-12 bg-gray-50">
+<div class="max-w-7xl mx-auto">
+<div class="text-center mb-12">
+<h2 class="text-3xl lg:text-4xl font-bold text-gray-900 mb-4">Get In Touch</h2>
+<p class="text-gray-600">Ready to take the next step in your career? Contact us today!</p>
+</div>
+
+<div class="flex flex-col lg:flex-row gap-8">
+<!-- Contact Info -->
+<div class="lg:w-1/3 space-y-6">
+<div class="bg-white p-6 rounded-xl shadow-sm hover:shadow-md transition card-hover">
+<div class="flex items-start gap-4">
+<div class="w-12 h-12 bg-indigo-100 rounded-full flex items-center justify-center text-indigo-600 text-xl">
+<i class="fas fa-map-marker-alt"></i>
+</div>
+<div>
+<h3 class="font-bold text-gray-800 mb-1">Address</h3>
+<p class="text-gray-600">Nawanshahr, Punjab</p>
+</div>
+</div>
+</div>
+
+<div class="bg-white p-6 rounded-xl shadow-sm hover:shadow-md transition card-hover contact-info-item">
+<a href="tel:9478637183" class="flex items-start gap-4">
+<div class="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center text-green-600 text-xl">
+<i class="fas fa-phone-alt"></i>
+</div>
+<div>
+<h3 class="font-bold text-gray-800 mb-1">Phone</h3>
+<p class="text-gray-600">94786-37183</p>
+</div>
+</a>
+</div>
+
+<div class="bg-white p-6 rounded-xl shadow-sm hover:shadow-md transition card-hover contact-info-item">
+<a href="mailto:naviplacements@gmail.com" class="flex items-start gap-4">
+<div class="w-12 h-12 bg-indigo-100 rounded-full flex items-center justify-center text-indigo-600 text-xl">
+<i class="fas fa-envelope"></i>
+</div>
+<div>
+<h3 class="font-bold text-gray-800 mb-1">Email</h3>
+<p class="text-gray-600">naviplacements@gmail.com</p>
+</div>
+</a>
+</div>
+
+<div class="bg-white p-6 rounded-xl shadow-sm hover:shadow-md transition card-hover contact-info-item">
+<a href="https://instagram.com/Navi Placement" target="_blank" class="flex items-start gap-4">
+<div class="w-12 h-12 bg-pink-100 rounded-full flex items-center justify-center text-pink-600 text-xl">
+<i class="fab fa-instagram"></i>
+</div>
+<div>
+<h3 class="font-bold text-gray-800 mb-1">Instagram</h3>
+<p class="text-gray-600">@Navi Placement</p>
+</div>
+</a>
+</div>
+</div>
+
+<!-- Contact Form -->
+<div class="lg:w-2/3">
+<div class="bg-white p-8 rounded-2xl shadow-lg">
+<form id="contact-form" class="space-y-6">
+<div class="grid md:grid-cols-2 gap-6">
+<div>
+<label class="block text-sm font-semibold text-gray-700 mb-2">Name</label>
+<input type="text" required class="w-full px-4 py-3 border border-gray-300 rounded-lg input-focus transition" placeholder="Your Name">
+</div>
+<div>
+<label class="block text-sm font-semibold text-gray-700 mb-2">Email</label>
+<input type="email" required class="w-full px-4 py-3 border border-gray-300 rounded-lg input-focus transition" placeholder="your@email.com">
+</div>
+</div>
+
+<div class="grid md:grid-cols-2 gap-6">
+<div>
+<label class="block text-sm font-semibold text-gray-700 mb-2">Phone</label>
+<input type="tel" required class="w-full px-4 py-3 border border-gray-300 rounded-lg input-focus transition" placeholder="98765-43210">
+</div>
+<div>
+<label class="block text-sm font-semibold text-gray-700 mb-2">Experience Level</label>
+<select class="w-full px-4 py-3 border border-gray-300 rounded-lg input-focus transition bg-white">
+<option>Fresh Graduate</option>
+<option>0-2 years</option>
+<option>2-5 years</option>
+<option>5+ years</option>
+</select>
+</div>
+</div>
+
+<div>
+<label class="block text-sm font-semibold text-gray-700 mb-2">Message</label>
+<textarea required rows="4" class="w-full px-4 py-3 border border-gray-300 rounded-lg input-focus transition resize-none" placeholder="Tell us about your career goals..."></textarea>
+</div>
+
+<div class="flex items-center gap-4">
+<button type="submit" class="flex-1 bg-indigo-600 text-white px-8 py-3 rounded-lg font-semibold hover:bg-indigo-700 transition shadow-lg flex items-center justify-center gap-2">
+<span>Send Message</span>
+<div class="loader" id="form-loader"></div>
+</button>
+<button type="reset" class="px-6 py-3 border-2 border-gray-300 rounded-lg font-semibold hover:border-gray-400 transition">
+Clear
+</button>
+</div>
+
+<div id="success-message" class="success-msg bg-green-50 border border-green-200 text-green-700 p-4 rounded-lg flex items-center gap-3">
+<i class="fas fa-check-circle text-xl"></i>
+<div>
+<p class="font-bold">Success!</p>
+<p class="text-sm">Your message has been sent. We'll get back to you soon.</p>
+</div>
+</div>
+</form>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- Footer -->
+<footer class="bg-gray-900 text-white py-12 px-6 lg:px-12">
+<div class="max-w-7xl mx-auto">
+<div class="grid md:grid-cols-4 gap-8 mb-8">
+<div>
+<div class="text-2xl font-bold flex items-center gap-2 mb-4">
+<i class="fas fa-rocket text-indigo-500"></i>
+<span>Navi<span class="text-indigo-500">Placement</span></span>
+</div>
+<p class="text-gray-400 text-sm">Your trusted partner in career success. We help turn your dreams into reality.</p>
+</div>
+
+<div>
+<h3 class="font-bold mb-4 text-lg">Quick Links</h3>
+<ul class="space-y-2 text-gray-400 text-sm">
+<li><a href="#services" class="hover:text-white transition">Services</a></li>
+<li><a href="#about" class="hover:text-white transition">About Us</a></li>
+<li><a href="#testimonials" class="hover:text-white transition">Success Stories</a></li>
+<li><a href="#contact" class="hover:text-white transition">Contact</a></li>
+</ul>
+</div>
+
+<div>
+<h3 class="font-bold mb-4 text-lg">Services</h3>
+<ul class="space-y-2 text-gray-400 text-sm">
+<li>Resume Building</li>
+<li>Career Counseling</li>
+<li>Interview Coaching</li>
+<li>Job Search Help</li>
+</ul>
+</div>
+
+<div>
+<h3 class="font-bold mb-4 text-lg">Connect With Us</h3>
+<div class="flex gap-4">
+<a href="tel:9478637183" class="w-10 h-10 bg-indigo-600 rounded-lg flex items-center justify-center hover:bg-indigo-700 transition">
+<i class="fas fa-phone-alt"></i>
+</a>
+<a href="mailto:naviplacements@gmail.com" class="w-10 h-10 bg-indigo-600 rounded-lg flex items-center justify-center hover:bg-indigo-700 transition">
+<i class="fas fa-envelope"></i>
+</a>
+<a href="https://instagram.com/Navi Placement" target="_blank" class="w-10 h-10 bg-indigo-600 rounded-lg flex items-center justify-center hover:bg-indigo-700 transition">
+<i class="fab fa-instagram"></i>
+</a>
+</div>
+</div>
+</div>
+
+<div class="border-t border-gray-800 pt-8 text-center text-gray-400 text-sm">
+<p>&copy; 2024 Navi Placement. All rights reserved. Made with <i class="fas fa-heart text-red-500"></i> for your career success.</p>
+</div>
+</div>
+</footer>
+
+<!-- Back to Top Button -->
+<button id="back-to-top" class="fixed bottom-8 right-8 bg-indigo-600 text-white w-12 h-12 rounded-full shadow-lg hover:bg-indigo-700 transition opacity-0 invisible flex items-center justify-center z-50">
+<i class="fas fa-arrow-up"></i>
+</button>
+
+<!-- WhatsApp Floating Button -->
+<a href="https://wa.me/9478637183" target="_blank" class="fixed bottom-8 left-8 bg-green-500 text-white w-14 h-14 rounded-full shadow-lg hover:bg-green-600 transition flex items-center justify-center z-50 hover:scale-110">
+<i class="fab fa-whatsapp text-2xl"></i>
+</a>
+
+<script>
+// Mobile Menu Toggle
+const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+const mobileMenu = document.getElementById('mobile-menu');
+
+mobileMenuBtn.addEventListener('click', () => {
+mobileMenu.classList.toggle('hidden');
+const icon = mobileMenuBtn.querySelector('i');
+icon.classList.toggle('fa-bars');
+icon.classList.toggle('fa-times');
+});
+
+// Navbar Scroll Effect
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+if (window.scrollY > 50) {
+navbar.classList.add('navbar-scrolled');
+} else {
+navbar.classList.remove('navbar-scrolled');
+}
+});
+
+// Back to Top Button
+const backToTopBtn = document.getElementById('back-to-top');
+window.addEventListener('scroll', () => {
+if (window.scrollY > 500) {
+backToTopBtn.style.opacity = '1';
+backToTopBtn.style.visibility = 'visible';
+} else {
+backToTopBtn.style.opacity = '0';
+backToTopBtn.style.visibility = 'hidden';
+}
+});
+
+backToTopBtn.addEventListener('click', () => {
+window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+
+// Counter Animation
+const counters = document.querySelectorAll('.counter');
+let hasAnimated = false;
+
+const animateCounters = () => {
+const section = document.querySelector('#services').previousElementSibling;
+const rect = section.getBoundingClientRect();
+
+if (rect.bottom > 0 && rect.top < window.innerHeight && !hasAnimated) {
+hasAnimated = true;
+counters.forEach(counter => {
+const target = +counter.getAttribute('data-target');
+const increment = target / 100;
+let current = 0;
+
+const updateCounter = () => {
+if (current < target) {
+current += increment;
+counter.textContent = Math.ceil(current) + (target > 90 && target < 100 ? '%' : '+');
+setTimeout(updateCounter, 20);
+} else {
+counter.textContent = target + (target > 90 && target < 100 ? '%' : '+');
+}
+};
+updateCounter();
+});
+}
+};
+
+window.addEventListener('scroll', animateCounters);
+
+// Testimonial Slider
+let currentTestimonial = 0;
+let testimonialInterval;
+const testimonials = document.querySelectorAll('.testimonial-slide');
+const dots = document.querySelectorAll('.testimonial-dot');
+
+function showTestimonial(index) {
+testimonials.forEach((testimonial, i) => {
+testimonial.classList.remove('active');
+dots[i].classList.remove('bg-indigo-500');
+dots[i].classList.add('bg-gray-600');
+});
+
+testimonials[index].classList.add('active');
+dots[index].classList.remove('bg-gray-600');
+dots[index].classList.add('bg-indigo-500');
+currentTestimonial = index;
+}
+
+function nextTestimonial() {
+let next = (currentTestimonial + 1) % testimonials.length;
+showTestimonial(next);
+}
+
+function pauseTestimonial() {
+if (testimonialInterval) {
+clearInterval(testimonialInterval);
+testimonialInterval = null;
+alert('Testimonial auto-play paused');
+}
+}
+
+function resumeTestimonial() {
+if (!testimonialInterval) {
+testimonialInterval = setInterval(nextTestimonial, 5000);
+alert('Testimonial auto-play resumed');
+}
+}
+
+// Auto-play testimonials
+testimonialInterval = setInterval(nextTestimonial, 5000);
+
+// FAQ Accordion
+function toggleAccordion(button) {
+const content = button.nextElementSibling;
+const icon = button.querySelector('i');
+
+// Close all other accordions
+document.querySelectorAll('.accordion-content').forEach(acc => {
+if (acc !== content) {
+acc.classList.remove('open');
+acc.previousElementSibling.querySelector('i').classList.remove('active');
+}
+});
+
+// Toggle current accordion
+content.classList.toggle('open');
+icon.classList.toggle('active');
+}
+
+// Contact Form Handling
+const contactForm = document.getElementById('contact-form');
+const formLoader = document.getElementById('form-loader');
+const successMessage = document.getElementById('success-message');
+
+contactForm.addEventListener('submit', (e) => {
+e.preventDefault();
+
+// Show loader
+formLoader.style.display = 'inline-block';
+
+// Simulate form submission (in real scenario, this would be an API call)
+setTimeout(() => {
+formLoader.style.display = 'none';
+successMessage.style.display = 'flex';
+
+// Reset form
+contactForm.reset();
+
+// Hide success message after 5 seconds
+setTimeout(() => {
+successMessage.style.display = 'none';
+}, 5000);
+}, 1500);
+});
+
+// Close mobile menu when clicking on a link
+document.querySelectorAll('#mobile-menu a').forEach(link => {
+link.addEventListener('click', () => {
+mobileMenu.classList.add('hidden');
+const icon = mobileMenuBtn.querySelector('i');
+icon.classList.add('fa-bars');
+icon.classList.remove('fa-times');
+});
+});
+
+// Smooth scroll for all anchor links
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+anchor.addEventListener('click', function (e) {
+e.preventDefault();
+const target = document.querySelector(this.getAttribute('href'));
+if (target) {
+const offsetTop = target.offsetTop - 80; // Account for fixed navbar
+window.scrollTo({
+top: offsetTop,
+behavior: 'smooth'
+});
+}
+});
+});
+
+// Add hover effect to cards on mobile (enhance touch experience)
+if ('ontouchstart' in window) {
+document.querySelectorAll('.card-hover').forEach(card => {
+card.addEventListener('touchstart', function() {
+this.style.transform = 'translateY(-5px)';
+});
+card.addEventListener('touchend', function() {
+this.style.transform = '';
+});
+});
+}
+</script>
+</body>
+</html>
